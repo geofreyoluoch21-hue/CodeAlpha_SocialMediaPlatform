@@ -27,7 +27,7 @@ async function showNav() {
   if (!localStorage.getItem('token')) return (nav.innerHTML = guest);
   try {
     const me = await api('/auth/me');
-    nav.innerHTML = '<span></span><button type="button">Log out</button>';
+    nav.innerHTML = '<a href="/profile.html">My profile</a><span></span><button type="button">Log out</button>';
     nav.querySelector('span').textContent = me.full_name;
     nav.querySelector('button').onclick = logout;
     const welcome = document.getElementById('welcome');

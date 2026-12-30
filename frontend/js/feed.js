@@ -2,6 +2,8 @@
 const feed = document.getElementById('feed');
 const statusLine = document.getElementById('status');
 let me = null;
+const isProfile = document.body.dataset.page === 'profile';
+let who = new URLSearchParams(location.search).get('u');
 
 // Creates an element. textContent keeps user text from running as code.
 function el(tag, className = '', text = '') {
@@ -23,7 +25,10 @@ function authorRow(item) {
   const picture = item.avatar_url ? el('img') : el('span', 'initial', item.full_name[0]);
   if (item.avatar_url) { picture.src = item.avatar_url; picture.alt = ''; }
   const name = el('div');
-  name.append(el('strong', '', item.full_name),
+  const link = el('a');
+  link.href = `/profile.html?u=${encodeURIComponent(item.username)}`;
+  link.append(el('strong', '', item.full_name));
+  name.append(link,
     el('div', '', `@${item.username}, ${new Date(item.created_at).toLocaleString()}`));
   row.append(picture, name);
   return row;
@@ -104,13 +109,13 @@ function postCard(post) {
 }
 
 async function loadFeed() {
-  const posts = await api('/posts');
+  const posts = await api(who ? `/posts?username=${encodeURIComponent(who)}` : '/posts');
   feed.replaceChildren(...posts.map(postCard));
-  statusLine.textContent = posts.length ? '' : 'No posts yet. Write the first one.';
+  statusLine.textContent = posts.length ? '' : 'No posts yet.';
 }
 
 const postForm = document.getElementById('post-form');
-postForm.onsubmit = (event) => {
+if (postForm) postForm.onsubmit = (event) => {
   event.preventDefault();
   const button = postForm.querySelector('button');
   button.disabled = true;
@@ -125,7 +130,14 @@ postForm.onsubmit = (event) => {
 
 (async () => {
   if (localStorage.getItem('token')) me = await api('/auth/me').catch(() => null);
-  document.getElementById('guest').hidden = Boolean(me);
-  postForm.hidden = !me;
+  if (isProfile) {
+    who = who || me?.username;
+    if (!who) return (location.href = '/login.html');
+    attempt(showProfile);
+  } else {
+    who = null;
+    document.getElementById('guest').hidden = Boolean(me);
+    postForm.hidden = !me;
+  }
   attempt(loadFeed);
 })();

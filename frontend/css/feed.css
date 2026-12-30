@@ -13,3 +13,8 @@ textarea { width:100%; padding:.6rem; font:inherit; border:1px solid #9aabd0; bo
 .comments p { margin:.6rem 0; }
 .comments form { display:flex; gap:.5rem; }
 .comments input { margin:0; }
+header span { color:var(--white); }
+.comments input { flex:1; min-width:0; margin:0; }
+.comments button { flex-shrink:0; }
+.author a { color:var(--navy); }
+.big { width:96px; height:96px; border-radius:50%; object-fit:cover; }
