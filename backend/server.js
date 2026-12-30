@@ -11,8 +11,13 @@ const PORT = process.env.PORT || 3000;
 const AUTHOR = 'YourboyGeoff';
 
 app.use(express.json());
-app.use('/api/auth', require('./routes/authRoutes'));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads'), {
+  setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff')
+}));
+
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/users', require('./routes/userRoutes'));
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -22,6 +27,12 @@ app.get('/api/health', async (req, res) => {
     console.error(err.message);
     res.status(500).json({ status: 'error', database: 'not connected', author: AUTHOR });
   }
+});
+
+// Handles upload errors and badly formed requests
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  res.status(err.status || 400).json({ error: err.message });
 });
 
 app.listen(PORT, () => {
