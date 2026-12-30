@@ -1,5 +1,6 @@
 // Author: YourboyGeoff
 const fs = require('fs/promises');
+const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
 
 const isId = (v) => /^\d{1,18}$/.test(v);
@@ -9,6 +10,16 @@ const fail = (res, err) => {
   res.status(500).json({ error: 'Server error' });
 };
 
+// The feed is public; a valid token only tells us which posts you liked
+const viewerId = (req) => {
+  try {
+    const token = (req.headers.authorization || '').split(' ')[1];
+    return jwt.verify(token, process.env.JWT_SECRET).id;
+  } catch {
+    return null;
+  }
+};
+
 exports.getFeed = async (req, res) => {
   const username = text(req.query.username).toLowerCase() || null;
   try {
@@ -16,11 +27,12 @@ exports.getFeed = async (req, res) => {
       `select p.id, p.content, p.image_url, p.created_at,
               u.username, u.full_name, u.avatar_url,
               (select count(*)::int from comments where post_id = p.id) as comments,
-              (select count(*)::int from likes where post_id = p.id) as likes
+              (select count(*)::int from likes where post_id = p.id) as likes,
+              exists(select 1 from likes where post_id = p.id and user_id = $2::bigint) as liked
        from posts p join users u on u.id = p.user_id
        where $1::text is null or u.username = $1
        order by p.created_at desc limit 50`,
-      [username]
+      [username, viewerId(req)]
     );
     res.json(rows);
   } catch (err) { fail(res, err); }

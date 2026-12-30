@@ -8,16 +8,26 @@
 <title>Home | Connect</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/feed.css">
 </head>
 <body>
 <header><a class="brand" href="/">Connect</a><nav id="nav"></nav></header>
 <main>
-<img class="banner" src="/images/banner.jpg" alt="Connect, share and grow on our social media platform">
-<h1>Connect, share, grow</h1>
-<p id="welcome"><a href="/login.html">Log in</a> or <a href="/register.html">create an account</a> to get started.</p>
+<section id="guest" hidden>
+  <img class="banner" src="/images/banner.jpg" alt="Connect, share and grow on our social media platform">
+  <h1>Connect, share, grow</h1>
+  <p><a href="/login.html">Log in</a> or <a href="/register.html">create an account</a> to join in.</p>
+</section>
+<form id="post-form" class="card" hidden>
+  <textarea name="content" maxlength="1000" rows="3" placeholder="What's on your mind?" aria-label="New post" required></textarea>
+  <input type="file" name="image" accept="image/jpeg,image/png,image/webp" aria-label="Add a picture">
+  <button>Post</button>
+</form>
+<p id="status" role="status">Loading posts...</p>
+<div id="feed"></div>
 </main>
 <footer>Built by YourboyGeoff</footer>
 <script src="/js/app.js"></script>
+<script src="/js/feed.js"></script>
 </body>
 </html>
-
