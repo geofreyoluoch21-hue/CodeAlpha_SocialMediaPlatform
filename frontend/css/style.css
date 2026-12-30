@@ -1,0 +1,28 @@
+/* Author: YourboyGeoff */
+:root { --navy:#0f2360; --blue:#1262d6; --mist:#eef3fc; --sun:#ffd426; --white:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column;
+  background:var(--mist); color:var(--navy); font:16px/1.5 Figtree, system-ui, sans-serif; }
+header { display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  flex-wrap:wrap; padding:.6rem 1.25rem; background:var(--navy); }
+.brand, h1 { font-family:'Caveat Brush', cursive; font-weight:400; }
+.brand { font-size:2rem; color:var(--white); text-decoration:none; }
+nav { display:flex; gap:1rem; align-items:center; }
+nav a { color:var(--white); }
+main { flex:1; width:100%; max-width:46rem; margin:0 auto; padding:1.5rem 1rem; }
+h1 { font-size:2.4rem; line-height:1.1; margin:.5rem 0 1rem;
+  text-decoration:underline var(--sun) .3em; text-underline-offset:.1em; text-decoration-skip-ink:none; }
+.banner { display:block; width:100%; height:auto; border-radius:12px; }
+.panel { max-width:24rem; margin:0 auto; background:var(--white); padding:1.5rem; border-radius:12px; }
+label { display:block; margin-bottom:.8rem; font-weight:600; }
+input { display:block; width:100%; margin-top:.25rem; padding:.6rem; font:inherit;
+  border:1px solid #9aabd0; border-radius:6px; }
+button { padding:.6rem 1.1rem; font:inherit; font-weight:600; cursor:pointer;
+  background:var(--blue); color:var(--white); border:0; border-radius:6px; }
+button:disabled { opacity:.6; }
+.panel button { width:100%; }
+a { color:var(--blue); }
+:focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+.error { color:#b3261e; }
+footer { text-align:center; padding:1rem; }
+header { position: sticky; top: 0; }
